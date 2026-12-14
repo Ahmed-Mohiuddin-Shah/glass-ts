@@ -58,6 +58,33 @@ glass.withAuth({ prismToken: jwt });
 
 If both are set, only **`X-API-Key`** is sent.
 
+## Cursor skill (for agents)
+
+This repo ships a Cursor Agent Skill at [`.cursor/skills/glass-ts/`](./.cursor/skills/glass-ts/) so agents know what Glass is and how to use `glass-ts`.
+
+### Project (this repo)
+
+No install step. Open the repo in Cursor; the skill under `.cursor/skills/glass-ts/` is available automatically. Mention `/glass-ts` or ask about Glass uploads / PRISM / TUS to load it.
+
+### Personal (any project)
+
+Copy or symlink the skill into your personal skills directory:
+
+```bash
+# from this repo root
+mkdir -p ~/.cursor/skills
+cp -R .cursor/skills/glass-ts ~/.cursor/skills/glass-ts
+
+# or symlink so updates track the clone
+ln -s "$(pwd)/.cursor/skills/glass-ts" ~/.cursor/skills/glass-ts
+```
+
+Restart Cursor (or reload the window) if the skill does not appear. Do **not** install into `~/.cursor/skills-cursor/` — that path is reserved for Cursor built-ins.
+
+### Verify
+
+In Agent chat, ask something like “upload a file with glass-ts using a clientKey” or invoke `/glass-ts`. The agent should follow the skill’s auth, TUS upload, and download patterns.
+
 ## Develop
 
 ```bash
