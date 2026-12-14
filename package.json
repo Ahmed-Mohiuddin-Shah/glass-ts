@@ -1,6 +1,6 @@
 {
   "name": "glass-ts",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Strict TypeScript client for the Glass object-storage API (PRISMs, objects, TUS uploads)",
   "type": "module",
   "main": "./dist/index.js",
