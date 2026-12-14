@@ -1,0 +1,44 @@
+{
+  "name": "glass-ts",
+  "version": "0.2.1",
+  "description": "Strict TypeScript client for the Glass object-storage API (PRISMs, objects, TUS uploads)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "docs.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --experimental-strip-types --test src/checksum.test.ts",
+    "test:live": "npm run build && node --test src/live.integration.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "glass",
+    "object-storage",
+    "prism",
+    "tus",
+    "upload"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "tus-js-client": "^4.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2"
+  }
+}
